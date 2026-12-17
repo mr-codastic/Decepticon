@@ -31,6 +31,10 @@ func normalizeWindowsMountPath(value string) string {
 			value = strings.TrimPrefix(value, prefix)
 		}
 	}
+	// After stripping Docker Desktop prefixes, paths may have a leading
+	// slash (e.g., "/c/Users/..."). Trim it so native and WSL paths
+	// normalize identically.
+	value = strings.TrimPrefix(value, "/")
 	// Docker Desktop reports bind-mount sources either as native Windows
 	// paths (C:\Users\...) or as WSL paths
 	// (/run/desktop/mnt/host/c/Users/...). Strip the drive colon from
